@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pulse — your AI, one text away</title>
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pulse" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/static/img/pulse-avatar.png" />
+  <link rel="apple-touch-icon" href="/static/img/pulse-avatar.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand" data-go="studio">
+      <img class="brand-mark" src="/static/img/pulse-avatar.png" alt="" />
+      <div class="brand-type">
+        <span class="word">Pulse</span>
+        <span class="tag">free line</span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="studio">Studio</button>
+      <button class="tab is-on" data-tab="setup">Get a number</button>
+    </nav>
+
+    <div class="top-right">
+      <span class="live-pill" id="live-pill" title="Twilio status">
+        <i class="dot"></i>
+        <span id="live-label">Demo</span>
+      </span>
+    </div>
+  </header>
+
+  <main id="view-studio" class="stage hidden">
+    <aside class="rail">
+      <div class="rail-head">
+        <div>
+          <div class="kicker">Inbox</div>
+          <h2>Threads</h2>
+        </div>
+        <button class="ghost" id="btn-new" title="New simulator thread">+ New</button>
+      </div>
+      <label class="search">
+        <span>Search</span>
+        <input id="q" type="search" placeholder="Name or number" autocomplete="off" />
+      </label>
+      <div class="threads" id="threads"></div>
+      <p class="hint">This is already live and free. Open <strong>Your free line</strong> to text from your phone.</p>
+    </aside>
+
+    <section class="stage-center">
+      <div class="phone" id="phone">
+        <div class="phone-bezel">
+          <div class="island">
+            <span class="island-cam"></span>
+            <span class="island-pill">SMS</span>
+          </div>
+          <div class="status-bar">
+            <span id="clock">9:41</span>
+            <span class="sb-right">
+              <span class="sb-cell">●●●●</span>
+              <span class="sb-wifi"></span>
+              <span class="sb-batt"></span>
+            </span>
+          </div>
+          <header class="im-head">
+            <img class="avatar" src="/static/img/pulse-avatar.png" alt="" />
+            <div>
+              <div class="im-name" id="im-name">Pulse</div>
+              <div class="im-sub" id="im-sub">Text Message · iPhone</div>
+            </div>
+          </header>
+          <div class="im-thread" id="thread">
+            <div class="im-empty" id="empty">
+              Pick a thread or start a new one.
+            </div>
+          </div>
+          <div class="talk-banner" id="talk-banner" hidden>
+            <button type="button" id="btn-allow-pings">Allow lock-screen pings</button>
+          </div>
+          <form class="im-composer" id="composer">
+            <input id="draft" type="text" maxlength="1600" placeholder="Text Message" autocomplete="off" enterkeyhint="send" />
+            <button type="submit" id="send" aria-label="Send">↑</button>
+          </form>
+        </div>
+      </div>
+      <p class="phone-cap" id="phone-cap">Talking as <strong>+1 555 555 0100</strong> · simulator</p>
+    </section>
+
+    <aside class="brain">
+      <div class="kicker">Brain</div>
+      <h2 id="brain-title">Memory</h2>
+      <p class="lede" id="brain-lede">Each number gets its own memory, lists, and reminders.</p>
+
+      <div class="card" id="who-card">
+        <div class="card-h">Person</div>
+        <dl class="meta" id="who"></dl>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Remembered</div>
+        <ul class="chips" id="facts"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Lists</div>
+        <div id="lists" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Reminders</div>
+        <ul class="plain" id="rems"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Last intent</div>
+        <div class="intent" id="intent">—</div>
+      </div>
+
+      <button class="danger-link" id="btn-wipe">Delete this thread</button>
+    </aside>
+  </main>
+
+  <main id="view-setup" class="setup">
+    <div class="setup-grid">
+      <section class="setup-hero">
+        <p class="kicker">Google Voice</p>
+        <h1>Text your existing Google Voice number.</h1>
+        <p class="lede">
+          People text your GV number. Pulse answers from that same number.
+          I handle the inbox. You flip two Google switches and paste three things.
+        </p>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            Open <a class="inline" href="https://voice.google.com/settings" target="_blank" rel="noopener">voice.google.com/settings</a>
+            → Messages → turn on <strong>Forward messages to email</strong>
+            and allow replies via email.
+          </li>
+          <li>
+            <span>2</span>
+            Google Account must have 2-Step Verification.
+            Then create an
+            <a class="inline" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">App Password</a>
+            (select Mail). Not your normal password.
+          </li>
+          <li>
+            <span>3</span>
+            Paste your GV number, Gmail, and that app password on the right.
+            I connect it. Then text the GV number from any other phone.
+          </li>
+        </ol>
+      </section>
+
+      <section class="setup-card">
+        <div class="kicker">Your SMS line</div>
+        <div id="number-hero" class="number-hero" hidden>
+          <div class="kicker">Text this</div>
+          <div class="big-num" id="big-num"></div>
+          <button class="ghost" type="button" id="btn-copy-num">Copy number</button>
+        </div>
+
+        <form id="gvoice-form" class="form">
+          <label>
+            Google Voice number
+            <input name="gvoice_number" placeholder="+1 845 …" autocomplete="off" />
+          </label>
+          <label>
+            Gmail (same Google account)
+            <input name="gmail_address" type="email" placeholder="you@gmail.com" autocomplete="off" />
+          </label>
+          <label>
+            Gmail app password
+            <input name="gmail_app_password" type="password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="off" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="solid" id="btn-gvoice">Connect Google Voice</button>
+          </div>
+        </form>
+        <p class="fine" id="gv-msg">Pulse checks Gmail every few seconds for texts to your GV number.</p>
+
+        <details class="advanced">
+          <summary>Instead: buy a new Twilio number</summary>
+          <form id="twilio-form" class="form">
+            <label>
+              Account SID
+              <input name="twilio_account_sid" placeholder="ACxxxxxxxx" autocomplete="off" />
+            </label>
+            <label>
+              Auth Token
+              <input name="twilio_auth_token" type="password" placeholder="paste from Twilio console" autocomplete="off" />
+            </label>
+            <label>
+              Area code
+              <input name="area_code" value="845" maxlength="3" inputmode="numeric" />
+            </label>
+            <input type="hidden" name="twilio_phone_number" />
+            <input type="hidden" name="public_base_url" />
+            <div class="form-actions">
+              <button type="button" class="solid" id="btn-provision">Get me a number</button>
+            </div>
+          </form>
+          <p class="fine" id="setup-msg"></p>
+          <div class="copyrow">
+            <code id="webhook">—</code>
+            <button class="ghost" id="btn-copy" type="button">Copy webhook</button>
+          </div>
+          <div class="test-row">
+            <input id="test-to" placeholder="Your verified cell, +1…" />
+            <button class="ghost" id="btn-test" type="button">Send test SMS</button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <dialog id="new-dlg">
+    <form method="dialog" id="new-form">
+      <h3>New simulator thread</h3>
+      <p>Pretend a new person is texting Pulse. Use your real number if you want the memory to match later.</p>
+      <label>Phone
+        <input id="new-phone" placeholder="+1 845 555 0199" />
+      </label>
+      <label>Label <span class="opt">(optional)</span>
+        <input id="new-label" placeholder="Maya" />
+      </label>
+      <div class="dlg-actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" class="solid" id="new-go">Open thread</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

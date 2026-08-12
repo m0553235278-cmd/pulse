@@ -1,0 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.35.0
+twilio==9.6.5
+httpx==0.28.1
+dateparser==1.2.2
+python-dateutil==2.9.0.post0
+python-multipart==0.0.32
+qrcode==8.2
+pillow==12.3.0
